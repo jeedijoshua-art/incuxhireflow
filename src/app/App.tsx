@@ -37,7 +37,29 @@ const InterviewReadinessPage = React.lazy(
 );
 
 export default function App() {
-  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || "PROVIDE_YOUR_CLIENT_ID";
+  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+
+  if (!clientId || clientId === "your_google_client_id_here") {
+    return (
+      <div className="h-screen w-full flex items-center justify-center bg-[#030712] text-white p-6">
+        <div className="max-w-md w-full bg-red-900/20 border border-red-500/50 rounded-xl p-6 shadow-2xl">
+          <h2 className="text-xl font-bold text-red-400 mb-4 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            Missing Configuration
+          </h2>
+          <p className="text-slate-300 mb-4 text-sm leading-relaxed">
+            The <strong>VITE_GOOGLE_CLIENT_ID</strong> environment variable is missing or invalid. 
+            The application cannot start without Google OAuth configured.
+          </p>
+          <div className="bg-black/50 p-3 rounded text-xs font-mono text-slate-400 mb-4">
+            1. Copy .env.example to .env<br />
+            2. Add your Google Client ID<br />
+            3. Restart the development server
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <GoogleOAuthProvider clientId={clientId}>

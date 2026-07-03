@@ -4,10 +4,27 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from dotenv import load_dotenv
 
+# Load environment variables
+load_dotenv(os.path.join(os.path.dirname(os.path.dirname(__file__)), '.env'))
 # Set up logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+# Validate Environment Variables
+REQUIRED_ENV_VARS = ["GEMINI_API_KEY", "GROQ_API_KEY"]
+missing_vars = []
+for var in REQUIRED_ENV_VARS:
+    val = os.getenv(var)
+    if not val or val == f"your_{var.lower()}_here":
+        missing_vars.append(var)
+
+if missing_vars:
+    logger.error(f"CRITICAL ERROR: Missing required environment variables: {', '.join(missing_vars)}")
+    logger.error("Please copy backend/.env.example to backend/.env and add your actual API keys.")
+    logger.error("The backend server cannot start without these variables.")
+    sys.exit(1)
 
 # Add directories to sys.path
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

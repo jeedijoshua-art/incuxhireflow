@@ -5,26 +5,33 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+build/
+coverage/
+.npm/
 
 # Environment
 .env
 .env.local
+.env.production
+.env.development
 
-# Node
-node_modules/
-
-# Build
-dist/
-build/
-
-# macOS
+# Operating System
 .DS_Store
+Thumbs.db
 
-# VSCode
-.vscode/settings.json
-
-.env.*
-coverage/
+# Editors
 .vscode/
 .idea/
+
+# Logs
 *.log
+
+# Misc
+*.tmp
+.cache/

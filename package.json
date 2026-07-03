@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "start:frontend": "vite",
+    "start:backend": "cd backend && python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt && python3 api/app.py",
+    "start:backend:win": "cd backend && python -m venv venv && venv\\Scripts\\activate && pip install -r requirements.txt && python api\\app.py"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

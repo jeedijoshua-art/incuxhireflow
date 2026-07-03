@@ -1,0 +1,6 @@
+@echo off
+echo Starting Backend in a new window...
+start cmd /k "start-backend.bat"
+
+echo Starting Frontend...
+call start-frontend.bat
